@@ -1,4 +1,3 @@
-import { geolocation, ipAddress } from "@vercel/functions";
 import {
   convertToModelMessages,
   createUIMessageStream,
@@ -91,8 +90,6 @@ export async function POST(request: Request) {
       ? selectedChatModel
       : fallbackModel;
 
-    await checkIpRateLimit(ipAddress(request));
-
     const userType: UserType = session.user.type;
 
     const messageCount = await getMessageCountByUserId({
@@ -163,15 +160,6 @@ export async function POST(request: Request) {
       ];
     }
 
-    const { longitude, latitude, city, country } = geolocation(request);
-
-    const requestHints: RequestHints = {
-      longitude,
-      latitude,
-      city,
-      country,
-    };
-
     if (message?.role === "user") {
       await saveMessages({
         messages: [
@@ -202,7 +190,6 @@ export async function POST(request: Request) {
       execute: async ({ writer: dataStream }) => {
         const result = streamText({
           model: getLanguageModel(chatModel),
-          system: systemPrompt({ requestHints, supportsTools }),
           messages: modelMessages,
           stopWhen: stepCountIs(5),
           experimental_activeTools:
