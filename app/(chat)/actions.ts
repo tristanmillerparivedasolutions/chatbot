@@ -25,13 +25,15 @@ export async function generateTitleFromUserMessage({
 }: {
   message: UIMessage;
 }) {
+  const providerOptions = titleModel.reasoningEffort
+    ? { openai: { reasoningEffort: titleModel.reasoningEffort } }
+    : undefined;
+
   const { text } = await generateText({
     model: getTitleModel(),
     system: titlePrompt,
     prompt: getTextFromMessage(message),
-    providerOptions: {
-      gateway: { order: titleModel.gatewayOrder },
-    },
+    providerOptions,
   });
   return text
     .replace(/^[#*"\s]+/, "")

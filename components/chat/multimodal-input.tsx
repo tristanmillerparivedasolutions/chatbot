@@ -649,7 +649,22 @@ function PureModelSelectorCompact({
     activeModels.find((m: ChatModel) => m.id === selectedModelId) ??
     activeModels.find((m: ChatModel) => m.id === DEFAULT_CHAT_MODEL) ??
     activeModels[0];
-  const [provider] = selectedModel.id.split("/");
+  const provider = selectedModel?.provider;
+
+  useEffect(() => {
+    if (!selectedModel) {
+      return;
+    }
+
+    const hasSelectedModel = activeModels.some(
+      (model: ChatModel) => model.id === selectedModelId
+    );
+
+    if (!hasSelectedModel && selectedModel.id !== selectedModelId) {
+      onModelChange?.(selectedModel.id);
+      setCookie("chat-model", selectedModel.id);
+    }
+  }, [activeModels, onModelChange, selectedModel, selectedModelId]);
 
   return (
     <ModelSelector onOpenChange={setOpen} open={open}>
@@ -717,6 +732,7 @@ function PureModelSelectorCompact({
               morph: "Morph",
               nvidia: "Nvidia",
               openai: "OpenAI",
+              local: "Local",
               perplexity: "Perplexity",
               "prime-intellect": "Prime Intellect",
               xiaomi: "Xiaomi",
@@ -734,7 +750,7 @@ function PureModelSelectorCompact({
                 key={key}
               >
                 {grouped[key].map(({ model, curated }) => {
-                  const logoProvider = model.id.split("/")[0];
+                  const logoProvider = model.provider;
                   return (
                     <ModelSelectorItem
                       className={cn(

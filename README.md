@@ -36,15 +36,9 @@
 
 ## Model Providers
 
-This template uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) to access multiple AI models through a unified interface. Models are configured in `lib/ai/models.ts` with per-model provider routing. Included models: Mistral, Moonshot, DeepSeek, OpenAI, and xAI.
+This workspace is configured to use a local OpenAI-compatible backend instead of Vercel AI Gateway. Set `OPENAI_COMPAT_BASE_URL` in `.env.local` to point at your backend, for example `http://127.0.0.1:8080/v1`.
 
-### AI Gateway Authentication
-
-**For Vercel deployments**: Authentication is handled automatically via OIDC tokens.
-
-**For non-Vercel deployments**: You need to provide an AI Gateway API key by setting the `AI_GATEWAY_API_KEY` environment variable in your `.env.local` file.
-
-With the [AI SDK](https://ai-sdk.dev/docs/introduction), you can also switch to direct LLM providers like [OpenAI](https://openai.com), [Anthropic](https://anthropic.com), [Cohere](https://cohere.com/), and [many more](https://ai-sdk.dev/providers/ai-sdk-providers) with just a few lines of code.
+If your backend requires authentication, set `OPENAI_COMPAT_API_KEY`. You can optionally pin curated models with `OPENAI_COMPAT_CHAT_MODELS`, `OPENAI_COMPAT_DEFAULT_CHAT_MODEL`, and `OPENAI_COMPAT_TITLE_MODEL`, or let the app discover models from `OPENAI_COMPAT_BASE_URL/models`.
 
 ## Deploy Your Own
 
