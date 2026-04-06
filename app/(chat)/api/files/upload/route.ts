@@ -49,11 +49,12 @@ export async function POST(request: Request) {
     const fileBuffer = await file.arrayBuffer();
 
     try {
-      const data = await put(`${safeName}`, fileBuffer, {
-        access: "public",
-      });
 
-      return NextResponse.json(data);
+      /*
+        ADD ondemand document usage here
+      */
+
+      return NextResponse.json({});
     } catch (_error) {
       return NextResponse.json({ error: "Upload failed" }, { status: 500 });
     }
